@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# Binary assets — never diff, never re-encode line endings
+*.prt   binary
+*.stl   binary
+*.3mf   binary
+*.apk   binary
+*.jpg   binary
+*.png   binary
