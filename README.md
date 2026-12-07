@@ -40,7 +40,8 @@ This repo contains everything needed to rebuild one:
 | DC-DC converter | **Mini360** module (MP2307DN), 4.75–23 V in → set to **4.20 V** out, 17 × 11 × 3.8 mm |
 | USB-C socket | [2-pin panel socket with screw holes and pigtail](https://www.aliexpress.us/item/3256810346896786.html), charge-only; the printed `type-c-case` clamps it |
 | USB-C power supply | 5 V, ≥ 2 A — the phone's boot peaks reach ~1.5–2 A |
-| M3 × 25 bolts | 2 pcs — pull the upper half down onto the lower half |
+| M3 × 25 screws | 3 pcs — 2 pull the upper half down onto the lower half, 1 is the leg pivot |
+| Nut, 5 × 2.5 mm | 1 pc — locks the leg pivot |
 
 The original 2000 mAh cell is **removed**. The frame runs from the converter soldered straight onto the battery pads, so there is nothing inside that can swell or vent.
 
@@ -69,7 +70,7 @@ Everything is designed to print without supports on a 0.4 mm nozzle. [`stl/Assem
 | Supports | none |
 | Build plate | high-temperature plate |
 
-100 % infill and 3 walls are deliberate: these are thin structural parts that carry a phone's weight on a hinge, and they sit near a warm power converter. The upper and lower halves close with **2 × M3 × 25 bolts**, so nothing is glued and the frame can be opened again.
+100 % infill and 3 walls are deliberate: these are thin structural parts that carry a phone's weight on a hinge, and they sit near a warm power converter. The upper and lower halves close with **2 × M3 × 25 screws**, so nothing is glued and the frame can be opened again; the leg hangs on a third screw, locked by a single **5 × 2.5 mm nut**.
 
 ### Print-ready meshes — [`stl/`](stl)
 
