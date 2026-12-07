@@ -173,7 +173,7 @@ Two things that follow from a 2-pin socket: there are **no data lines**, so noth
 thl8-photo-frame/
 ├── apk/        immich-frame-1.27.apk, adb-toggle-1.2.apk
 ├── cad/        Siemens NX parts + assembly
-├── photos/     build photos (downscaled from 4624×3472 originals) + Mini360 pinout
+├── photos/     build photos + Mini360 and USB-C socket product shots
 ├── stl/        1..4.stl + sliced Assembly.3mf
 ├── LICENSE     MIT
 └── README.md
