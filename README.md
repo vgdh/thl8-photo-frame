@@ -38,8 +38,7 @@ This repo contains everything needed to rebuild one:
 | THL W8 phone | 144 × 74 × 12.1 mm, 5" 1280×720 IPS, MT6589, Android 4.2.1 (API 17) |
 | Printed frame | ≈ 40 cm³ of solid PETG at 100 % infill (all parts below) |
 | DC-DC converter | **Mini360** module (MP2307DN), 4.75–23 V in → set to **4.20 V** out, 17 × 11 × 3.8 mm |
-| Electrolytic capacitor | 220–470 µF low-ESR, across the battery pads |
-| USB-C socket | soldered to the converter input; printed `type-c-case` holds it |
+| USB-C socket | [2-pin panel socket with screw holes and pigtail](https://www.aliexpress.us/item/3256810346896786.html), charge-only; the printed `type-c-case` clamps it |
 | USB-C power supply | 5 V, ≥ 2 A — the phone's boot peaks reach ~1.5–2 A |
 | M3 × 25 bolts | 2 pcs — pull the upper half down onto the lower half |
 
@@ -155,11 +154,18 @@ The cell is replaced by a **Mini360** buck module (MP2307DN, 4.75–23 V in, 1�
 Notes from running this build:
 
 - **Headroom is tight.** 5 V in → 4.2 V out is ~84 % duty, well inside what the MP2307 can do, but the module's datasheet asks for ≥ 2 V between input and output. It works here, but the 5 V supply has to actually hold 5 V under load: if it sags, the rail sags with it and the phone sees a falling battery voltage. Feeding the module 9 V instead buys real margin if your supply allows it.
-- **1.8 A continuous is the honest rating**, and boot peaks on this phone reach ~1.5–2 A. The 220–470 µF cap across the battery pads is what carries those peaks — do not skip it.
+- **1.8 A continuous is the honest rating**, and boot peaks on this phone reach ~1.5–2 A. This build runs without any bulk capacitor across the battery pads and has been stable; if yours browns out or reboots on power-up, 220–470 µF low-ESR across the battery pads is the first thing to add.
 - A rail rise alone does **not** boot the SoC: the power key still has to be pulsed. After a power cut the frame stays dark until someone presses it.
 - A converter-only build has no thermal cutoff. Keep the module away from the panel and give it airflow; the phone cannot protect itself.
 
-<sub>Pinout image: [Makers Electronics](https://makerselectronics.com/) — reproduced here because the source host blocks hotlinking.</sub>
+<div align="center">
+<img src="photos/usb-c-socket.jpg" alt="2-pin USB-C panel socket with screw holes and pigtail" width="420">
+<br><sub><b>The socket:</b> 2-pin charge-only USB-C panel mount — screw-hole flanges, 5.1 × 11.5 mm body, ~19 mm pigtail. Red → <code>IN+</code>, black → <code>IN−</code>.</sub>
+</div>
+
+Two things that follow from a 2-pin socket: there are **no data lines**, so nothing charges or talks over it beyond 5 V, and there are no CC pulldowns of its own — a plain 5 V supply or an A-to-C cable always works, while a USB-C PD charger may refuse to output anything at all. If the frame is dead but the converter measures fine on the bench, check that first.
+
+<sub>Images: [Makers Electronics](https://makerselectronics.com/) pinout and the AliExpress listing photo — reproduced here because both hosts block hotlinking.</sub>
 
 ## Repo layout
 
