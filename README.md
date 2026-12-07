@@ -37,10 +37,11 @@ This repo contains everything needed to rebuild one:
 |---|---|
 | THL W8 phone | 144 × 74 × 12.1 mm, 5" 1280×720 IPS, MT6589, Android 4.2.1 (API 17) |
 | Printed frame | ≈ 40 cm³ of solid PETG at 100 % infill (all parts below) |
-| DC-DC buck converter | **4.15–4.20 V**, ≥ 2 A continuous (3 A comfortable) |
+| DC-DC converter | **Mini360** module (MP2307DN), 4.75–23 V in → set to **4.20 V** out, 17 × 11 × 3.8 mm |
 | Electrolytic capacitor | 220–470 µF low-ESR, across the battery pads |
 | USB-C socket | soldered to the converter input; printed `type-c-case` holds it |
 | USB-C power supply | 5 V, ≥ 2 A — the phone's boot peaks reach ~1.5–2 A |
+| M3 × 25 bolts | 2 pcs — pull the upper half down onto the lower half |
 
 The original 2000 mAh cell is **removed**. The frame runs from the converter soldered straight onto the battery pads, so there is nothing inside that can swell or vent.
 
@@ -50,7 +51,7 @@ The original 2000 mAh cell is **removed**. The frame runs from the converter sol
 <tr>
 <td width="33%"><img src="photos/back-stand.jpg" alt="Rear view with the printed stand leg"><br><sub><b>Rear side</b> — the printed stand leg props the frame up at a slight backward tilt.</sub></td>
 <td width="33%"><img src="photos/back-hinge-plug.jpg" alt="Hinge and USB-C power plug detail"><br><sub><b>Hinge and power plug</b> — the phone hangs on a printed hinge; the USB-C lead enters through the printed plug holder.</sub></td>
-<td width="33%"><img src="photos/inside-power.jpg" alt="Internals: converter wired to the battery pads"><br><sub><b>Inside</b> — converter wired to the battery pads (red/black), where the cell used to be.</sub></td>
+<td width="33%"><img src="photos/inside-power.jpg" alt="Internals: converter wired to the battery pads"><br><sub><b>Inside</b> — the Mini360 wired to the battery pads (red/black), where the cell used to be.</sub></td>
 </tr>
 </table>
 
@@ -69,7 +70,7 @@ Everything is designed to print without supports on a 0.4 mm nozzle. [`stl/Assem
 | Supports | none |
 | Build plate | high-temperature plate |
 
-100 % infill and 3 walls are deliberate: these are thin structural parts that carry a phone's weight on a hinge, and they sit near a warm power converter.
+100 % infill and 3 walls are deliberate: these are thin structural parts that carry a phone's weight on a hinge, and they sit near a warm power converter. The upper and lower halves close with **2 × M3 × 25 bolts**, so nothing is glued and the frame can be opened again.
 
 ### Print-ready meshes — [`stl/`](stl)
 
@@ -133,11 +134,32 @@ adb shell pm disable com.mediatek.batterywarning   # undo: pm enable
 
 `enabled=2` in `dumpsys package` confirms it survived a reboot. Trade-off: if the rail ever really sags, nothing will tell you.
 
-## Power notes
+## Power
 
-- Set the converter to **4.15–4.20 V** and never above ~4.25 V: the PMIC's over-voltage protection trips a few tens of mV higher and the phone dies on turn-on overshoot.
-- A rail rise alone does **not** boot the SoC — the power key still has to be pulsed. After a power cut the frame stays dark until someone presses it.
-- A converter-only build has no thermal cutoff. Keep the converter away from the panel and give it airflow; the phone cannot protect itself.
+The cell is replaced by a **Mini360** buck module (MP2307DN, 4.75–23 V in, 1–17 V out, 3 A peak / 1.8 A continuous) set to 4.20 V and soldered straight onto the battery pads.
+
+<div align="center">
+<img src="photos/mini360-pinout.jpg" alt="Mini360 module pinout: IN+/IN-, OUT+/OUT-, MP2307 IC, output voltage potentiometer" width="560">
+<br><sub>Mini360 pinout — <code>IN+</code> from the 5 V supply, <code>OUT+</code> to the phone's battery <code>+</code> pad; the blue trimmer sets the output.</sub>
+</div>
+
+| Module pad | Goes to |
+|---|---|
+| `IN +` | USB-C 5 V |
+| `IN −` | USB-C GND |
+| `OUT +` | phone battery `+` pad |
+| `OUT −` | phone battery `−` pad |
+
+**Setting the output:** power the module from 5 V on the bench, measure `OUT+`/`OUT−` with no load, and turn the blue trimmer until the meter reads **4.20 V** (clockwise raises the output). Do this *before* the module is soldered to the phone — the phone's PMIC trips its over-voltage protection a few tens of mV above 4.25 V and the frame dies on turn-on overshoot.
+
+Notes from running this build:
+
+- **Headroom is tight.** 5 V in → 4.2 V out is ~84 % duty, well inside what the MP2307 can do, but the module's datasheet asks for ≥ 2 V between input and output. It works here, but the 5 V supply has to actually hold 5 V under load: if it sags, the rail sags with it and the phone sees a falling battery voltage. Feeding the module 9 V instead buys real margin if your supply allows it.
+- **1.8 A continuous is the honest rating**, and boot peaks on this phone reach ~1.5–2 A. The 220–470 µF cap across the battery pads is what carries those peaks — do not skip it.
+- A rail rise alone does **not** boot the SoC: the power key still has to be pulsed. After a power cut the frame stays dark until someone presses it.
+- A converter-only build has no thermal cutoff. Keep the module away from the panel and give it airflow; the phone cannot protect itself.
+
+<sub>Pinout image: [Makers Electronics](https://makerselectronics.com/) — reproduced here because the source host blocks hotlinking.</sub>
 
 ## Repo layout
 
@@ -145,7 +167,7 @@ adb shell pm disable com.mediatek.batterywarning   # undo: pm enable
 thl8-photo-frame/
 ├── apk/        immich-frame-1.27.apk, adb-toggle-1.2.apk
 ├── cad/        Siemens NX parts + assembly
-├── photos/     build photos (downscaled from 4624×3472 originals)
+├── photos/     build photos (downscaled from 4624×3472 originals) + Mini360 pinout
 ├── stl/        1..4.stl + sliced Assembly.3mf
 ├── LICENSE     MIT
 └── README.md
