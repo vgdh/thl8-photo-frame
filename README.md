@@ -57,20 +57,9 @@ The original 2000 mAh cell is **removed**. The frame runs from the converter sol
 
 ## 3D printing
 
-Everything is designed to print without supports on a 0.4 mm nozzle. [`stl/Assembly.3mf`](stl/Assembly.3mf) is a ready BambuStudio/OrcaSlicer project with both plates laid out.
+Everything is designed to print on a 0.4 mm nozzle. 
 
-| Setting | Value |
-|---|---|
-| Printer | Kingroon KP3S Pro S1, 0.4 mm nozzle |
-| Material | PETG, black |
-| Layer height | 0.3 mm (first layer 0.3 mm) |
-| Walls | 3 |
-| Infill | 100 % |
-| Brim | 3 mm |
-| Supports | none |
-| Build plate | high-temperature plate |
-
-100 % infill and 3 walls are deliberate: these are thin structural parts that carry a phone's weight on a hinge, and they sit near a warm power converter. The upper and lower halves close with **2 × M3 × 25 screws**, so nothing is glued and the frame can be opened again; the leg hangs on a third screw, locked by a single **5 × 2.5 mm nut**.
+1The upper and lower halves close with **2 × M3 × 25 screws**, frame can be opened again; the leg hangs on a third screw, locked by a single **5 × 2.5 mm nut**.
 
 ### Print-ready meshes — [`stl/`](stl)
 
@@ -140,7 +129,7 @@ The cell is replaced by a **Mini360** buck module (MP2307DN, 4.75–23 V in, 1�
 
 <div align="center">
 <img src="photos/mini360-pinout.jpg" alt="Mini360 module pinout: IN+/IN-, OUT+/OUT-, MP2307 IC, output voltage potentiometer" width="560">
-<br><sub>Mini360 pinout — <code>IN+</code> from the 5 V supply, <code>OUT+</code> to the phone's battery <code>+</code> pad; the blue trimmer sets the output.</sub>
+<br><sub>Mini360 pinout — <code>IN+</code> from the 5 V supply, <code>OUT+</code> to the phone's battery <code>+</code> pad; the trimmer sets the output.</sub>
 </div>
 
 | Module pad | Goes to |
@@ -154,10 +143,9 @@ The cell is replaced by a **Mini360** buck module (MP2307DN, 4.75–23 V in, 1�
 
 Notes from running this build:
 
-- **Headroom is tight.** 5 V in → 4.2 V out is ~84 % duty, well inside what the MP2307 can do, but the module's datasheet asks for ≥ 2 V between input and output. It works here, but the 5 V supply has to actually hold 5 V under load: if it sags, the rail sags with it and the phone sees a falling battery voltage. Feeding the module 9 V instead buys real margin if your supply allows it.
+- **Headroom is tight.** 5 V in → 4.2 V out is ~84 % duty, well inside what the MP2307 can do, but the module's datasheet asks for ≥ 2 V between input and output. It works here, but the 5 V supply has to actually hold 5 V under load: if it sags, the rail sags with it and the phone sees a falling battery voltage.
 - **1.8 A continuous is the honest rating**, and boot peaks on this phone reach ~1.5–2 A. This build runs without any bulk capacitor across the battery pads and has been stable; if yours browns out or reboots on power-up, 220–470 µF low-ESR across the battery pads is the first thing to add.
 - A rail rise alone does **not** boot the SoC: the power key still has to be pulsed. After a power cut the frame stays dark until someone presses it.
-- A converter-only build has no thermal cutoff. Keep the module away from the panel and give it airflow; the phone cannot protect itself.
 
 <div align="center">
 <img src="photos/usb-c-socket.jpg" alt="2-pin USB-C panel socket with screw holes and pigtail" width="420">
